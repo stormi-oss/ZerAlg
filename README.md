@@ -2,7 +2,17 @@
 
 **ZernovAlg (Zer)** — это минималистичное и мощное desktop-приложение для подготовки к экзаменам и практическим занятиям по алгоритмам и структурам данных. Приложение позволяет генерировать экзаменационные билеты, включающие теоретические вопросы и практические задачи, писать решения прямо во встроенном редакторе кода с подсветкой синтаксиса и тут же запускать их на встроенных тестах.
 
+## 📥 Скачать приложение (Downloads)
+
+| Операционная система | Тип файла | Ссылка на скачивание |
+| :--- | :--- | :--- |
+| **macOS** | `.dmg` (Диск-образ) | [![macOS](https://img.shields.io/badge/macOS-Скачать_DMG-000000?logo=apple&style=for-the-badge)](https://github.com/stormi-oss/ZerAlg/releases/latest/download/ZernovAlg.dmg) |
+| **Windows** | `.exe` (Портативный) | [![Windows](https://img.shields.io/badge/Windows-Скачать_EXE-0078D6?logo=windows&style=for-the-badge)](https://github.com/stormi-oss/ZerAlg/releases/latest/download/ZernovAlg-Windows.exe) |
+
+> **Примечание:** По ссылкам выше всегда скачивается последняя стабильная сборка из раздела [Releases](https://github.com/stormi-oss/ZerAlg/releases).
+
 ---
+
 
 ## Основные возможности
 
@@ -33,8 +43,8 @@
 
 1. Склонируйте репозиторий:
    ```bash
-   git clone https://github.com/ВАШ_ЛОГИН/ZernovAlg.git
-   cd ZernovAlg
+   git clone https://github.com/stormi-oss/ZerAlg.git
+   cd ZerAlg
    ```
 
 2. Создайте и активируйте виртуальное окружение:
