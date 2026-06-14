@@ -1,0 +1,238 @@
+[
+    {
+        "title": "Задача 1. Наибольший общий делитель",
+        "description": "Даны два целых положительных числа <b>a</b> и <b>b</b>. Найдите их наибольший общий делитель.",
+        "constraints": "1 &le; a, b &le; 10<sup>18</sup>",
+        "examples": [
+            {
+                "input": "a = 16<br>b = 24",
+                "output": "8"
+            },
+            {
+                "input": "a = 16<br>b = 3",
+                "output": "1"
+            },
+            {
+                "input": "a = 1<br>b = 1",
+                "output": "1"
+            }
+        ],
+        "starter_code": "def solution(a: int, b: int) -> int:\n    pass"
+    },
+    {
+        "title": "Задача 2. Проверка числа на простоту",
+        "description": "Дано целое положительное число <b>n</b>. Определите, является ли оно простым.",
+        "constraints": "1 &le; n &le; 10<sup>12</sup>",
+        "examples": [
+            {
+                "input": "n = 3",
+                "output": "True"
+            },
+            {
+                "input": "n = 4",
+                "output": "False"
+            },
+            {
+                "input": "n = 1",
+                "output": "False"
+            },
+            {
+                "input": "n = 999999937",
+                "output": "True"
+            }
+        ],
+        "starter_code": "def solution(n: int) -> bool:\n    pass"
+    },
+    {
+        "title": "Задача 3. Количество общих делителей",
+        "description": "Даны два натуральных числа <b>a</b> и <b>b</b>. Найдите количество их общих делителей.",
+        "constraints": "1 &le; a, b &le; 10<sup>9</sup>",
+        "examples": [
+            {
+                "input": "a = 12<br>b = 18",
+                "output": "4"
+            },
+            {
+                "input": "a = 100<br>b = 100",
+                "output": "9"
+            },
+            {
+                "input": "a = 13<br>b = 17",
+                "output": "1"
+            }
+        ],
+        "starter_code": "def solution(a: int, b: int) -> int:\n    pass"
+    },
+    {
+        "title": "Задача 4. K-тое простое число",
+        "description": "Дано натуральное число <b>k</b>. Найдите <b>k</b>-тое простое число.<br><br>Считайте, что число 2 &mdash; это первое простое число.",
+        "constraints": "1 &le; k &le; 10<sup>5</sup>",
+        "examples": [
+            {
+                "input": "k = 1",
+                "output": "2"
+            },
+            {
+                "input": "k = 5",
+                "output": "11"
+            },
+            {
+                "input": "k = 10",
+                "output": "29"
+            }
+        ],
+        "starter_code": "def solution(k: int) -> int:\n    pass"
+    },
+    {
+        "title": "Задача 5. Длина наибольшей правильной скобочной подстроки",
+        "description": "Дана строка <b>s</b>, состоящая из символов <b>'('</b> и <b>')'</b>. Найдите длину наибольшей правильной скобочной подстроки.<br><br>Последовательность скобок верна, если для каждой открытой скобки есть закрытая и они закрываются в правильном порядке.",
+        "constraints": "0 &le; |s| &le; 10<sup>6</sup>",
+        "examples": [
+            {
+                "input": "s = \"(()\"",
+                "output": "2"
+            },
+            {
+                "input": "s = \")()())\"",
+                "output": "4"
+            },
+            {
+                "input": "s = \"\"",
+                "output": "0"
+            }
+        ],
+        "starter_code": "def solution(s: str) -> int:\n    pass"
+    },
+    {
+        "title": "Задача 6. Разворот односвязного списка",
+        "description": "Дан односвязный список. Разверните его задом наперёд.<br><br>Разворот должен выполняться на месте (in-place), без создания новых узлов.",
+        "constraints": "0 &le; n &le; 10<sup>4</sup>",
+        "examples": [
+            {
+                "input": "1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; None<br><br>head = ListNode(1, ListNode(2, ListNode(3, ListNode(4, ListNode(5)))))",
+                "output": "5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; None"
+            },
+            {
+                "input": "1 -&gt; 2 -&gt; None<br><br>head = ListNode(1, ListNode(2))",
+                "output": "2 -&gt; 1 -&gt; None"
+            },
+            {
+                "input": "head = None",
+                "output": "None"
+            }
+        ],
+        "starter_code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef solution(head: ListNode) -> ListNode:\n    pass"
+    },
+        {
+            "title": "Задача 7. Поиск цикла в связном списке",
+            "description": "Дан односвязный список. Определите, содержит ли он цикл.<br><br>Цикл возникает, когда последний узел ссылается на один из предыдущих узлов (или на самого себя).",
+            "constraints": "0 &le; n &le; 10<sup>4</sup>",
+            "examples": [
+                {
+                    "input": "3 -&gt; 2 -&gt; 0 -&gt; -4<br>^",
+                    "output": "| _ |<br>(цикл: -4 ссылается на 2) | True"
+                },
+                {
+                    "input": "1 -&gt; 2 -&gt; None",
+                    "output": "False"
+                },
+                {
+                    "input": "1 -&gt; 1 -&gt; None",
+                    "output": "False"
+                }
+            ],
+            "starter_code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef solution(head: ListNode) -> bool:\n    pass"
+        },
+        {
+            "title": "Задача 8. Слияние двух отсортированных списков",
+            "description": "Даны два отсортированных по возрастанию односвязных списка. Объедините их в один новый отсортированный список.",
+            "constraints": "0 &le; n, m &le; 10<sup>4</sup>",
+            "examples": [
+                {
+                    "input": "list1 = 1 -&gt; 2 -&gt; 4<br>list2 = 1 -&gt; 3 -&gt; 4",
+                    "output": "1 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 4"
+                },
+                {
+                    "input": "list1 = None<br>list2 = 1 -&gt; 2",
+                    "output": "1 -&gt; 2"
+                },
+                {
+                    "input": "list1 = 1 -&gt; 3 -&gt; 5<br>list2 = None",
+                    "output": "1 -&gt; 3 -&gt; 5"
+                }
+            ],
+            "starter_code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef solution(list1: ListNode, list2: ListNode) -> ListNode:\n    pass"
+        },
+        {
+            "title": "Задача 9. История браузера",
+            "description": "Реализуйте класс, который эмулирует работу кнопок \"Назад\" и \"Вперёд\" в браузере.<br><br>Класс должен поддерживать следующие операции:<ul><li><code>visit(url)</code> &mdash; переход на новую страницу</li><li><code>back(steps)</code> &mdash; вернуться назад на <code>steps</code> страниц</li><li><code>forward(steps)</code> &mdash; перейти вперёд на <code>steps</code> страниц</li></ul><br>При посещении новой страницы после возврата назад, вся история \"вперёд\" удаляется.",
+            "constraints": "1 &le; |homepage| &le; 20<br>1 &le; |url| &le; 20<br>1 &le; steps &le; 100",
+            "examples": [
+                {
+                    "input": "browser = BrowserHistory(\"leetcode.com\")<br>browser.visit(\"google.com\")<br>browser.visit(\"facebook.com\")<br>browser.back(1)<br>browser.forward(1)",
+                    "output": "\"facebook.com\""
+                },
+                {
+                    "input": "browser = BrowserHistory(\"home.com\")<br>browser.visit(\"page1.com\")<br>browser.visit(\"page2.com\")<br>browser.back(2)<br>browser.visit(\"page3.com\")<br>browser.forward(1)",
+                    "output": "\"page3.com\""
+                }
+            ],
+            "starter_code": "class BrowserHistory:\n    def __init__(self, homepage: str):\n        pass\n\n    def visit(self, url: str) -> None:\n        pass\n\n    def back(self, steps: int) -> str:\n        pass\n\n    def forward(self, steps: int) -> str:\n        pass"
+        },
+        {
+            "title": "Задача 10. Проверка палиндрома в связном списке",
+            "description": "Дан односвязный список. Определите, является ли он палиндромом.<br><br>Список является палиндромом, если последовательность значений читается одинаково слева направо и справа налево.",
+            "constraints": "0 &le; n &le; 10<sup>4</sup>",
+            "examples": [
+                {
+                    "input": "1 -&gt; 2 -&gt; 2 -&gt; 1",
+                    "output": "True"
+                },
+                {
+                    "input": "1 -&gt; 2 -&gt; 3",
+                    "output": "False"
+                },
+                {
+                    "input": "1",
+                    "output": "True"
+                }
+            ],
+            "starter_code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef solution(head: ListNode) -> bool:\n    pass"
+        },
+        {
+            "title": "Задача 11. Валидация скобочной последовательности",
+            "description": "Дана строка <b>s</b>, содержащая только символы <b>'(', ')', '{', '}', '[', ']'</b>. Определите, является ли последовательность скобок правильной.<br><br>Последовательность правильна, если:<ul><li>Каждая открывающая скобка имеет соответствующую закрывающую</li><li>Скобки закрываются в правильном порядке</li></ul>",
+            "constraints": "0 &le; |s| &le; 10<sup>4</sup>",
+            "examples": [
+                {
+                    "input": "s = \"()[]{}\"",
+                    "output": "True"
+                },
+                {
+                    "input": "s = \"(]\"",
+                    "output": "False"
+                },
+                {
+                    "input": "s = \"([)]\"",
+                    "output": "False"
+                }
+            ],
+            "starter_code": "def solution(s: str) -> bool:\n    pass"
+        },
+        {
+            "title": "Задача 12. Реализация стека на массиве",
+            "description": "Реализуйте структуру данных \"Стек\" с использованием массива.<br><br>Стек должен поддерживать операции:<ul><li><code>push(x)</code> &mdash; добавить элемент на вершину</li><li><code>pop()</code> &mdash; удалить и вернуть вершину</li><li><code>peek()</code> &mdash; вернуть вершину без удаления</li><li><code>is_empty()</code> &mdash; проверка на пустоту</li></ul>",
+            "constraints": "1 &le; operations &le; 1000<br>-100 &le; x &le; 100",
+            "examples": [
+                {
+                    "input": "stack = Stack()<br>stack.push(1)<br>stack.push(2)<br>stack.pop()<br>stack.peek()",
+                    "output": "2, 1"
+                },
+                {
+                    "input": "stack = Stack()<br>stack.push(5)<br>stack.is_empty()<br>stack.pop()<br>stack.is_empty()",
+                    "output": "False, True"
+                }
+            ],
+            "starter_code": "class Stack:\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def peek(self) -> int:\n        pass\n\n    def is_empty(self) -> bool:\n        pass"
+        }
+]

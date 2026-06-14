@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Алгосы Решение задач с 1 по 64</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121214;
+            color: #d4d4d8;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #1c1c1f;
+            padding: 24px 40px;
+            border-bottom: 1px solid #2e2e33;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        header span {
+            color: #4da6ff;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+        .task-card {
+            background-color: #1c1c1f;
+            border: 1px solid #2e2e33;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 40px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+        }
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2e2e33;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+        .task-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 0;
+        }
+        .task-id {
+            background-color: #2e2e33;
+            color: #4da6ff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: monospace;
+        }
+        .task-desc {
+            font-size: 15px;
+            color: #a1a1aa;
+            margin-bottom: 24px;
+        }
+        .meta-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #71717a;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .constraints-box {
+            background-color: #262626;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-family: Menlo, Monaco, "Courier New", monospace;
+            color: #e6e6e6;
+            font-size: 14px;
+            margin-bottom: 24px;
+            display: inline-block;
+            border-left: 4px solid #4da6ff;
+        }
+        .io-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+        .io-table th, .io-table td {
+            border: 1px solid #2e2e33;
+            padding: 12px 16px;
+            text-align: left;
+        }
+        .io-table th {
+            background-color: #252529;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .io-table td {
+            font-family: Menlo, Monaco, monospace;
+            color: #a6accd;
+            background-color: #18181b;
+            vertical-align: top;
+        }
+        .editor-container {
+            background-color: #151517;
+            border: 1px solid #2e2e33;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            counter-reset: line;
+        }
+        .code-line {
+            display: block;
+            font-family: "Menlo", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            color: #a6accd;
+            min-height: 20px;
+        }
+        .code-line::before {
+            counter-increment: line;
+            content: counter(line);
+            display: inline-block;
+            border-right: 1px solid #2e2e33;
+            padding-right: 12px;
+            margin-right: 14px;
+            color: #52525b;
+            width: 30px;
+            text-align: right;
+            user-select: none;
+        }
+        /* Token Colors */
+        .tok-kw { color: #ff7b72; font-weight: bold; }       /* keywords */
+        .tok-bi { color: #79c0ff; }                          /* builtins */
+        .tok-const { color: #ffa657; }                       /* True, False, None */
+        .tok-str { color: #a5d6ff; }                         /* strings */
+        .tok-comment { color: #8b949e; font-style: italic; } /* comments */
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #52525b;
+            font-size: 13px;
+            border-top: 1px solid #1c1c1f;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Алгосы Решение задач <span>с 1 по 64</span></h1>
+</header>
+
+<div class="container">
+
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Наибольший общий делитель (GCD)</h2>
+            <span class="task-id">Задача 1</span>
+        </div>
+        <div class="task-desc">Даны два целых положительных числа <b>a</b> и <b>b</b>. Найдите их наибольший общий делитель.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; a, b &le; 10<sup>18</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>a = 16<br>b = 24</td>
+            <td>8</td>
+        </tr>
+        <tr>
+            <td>a = 16<br>b = 3</td>
+            <td>1</td>
+        </tr>
+        <tr>
+            <td>a = 1<br>b = 1</td>
+            <td>1</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(a: <span class="tok-bi">int</span>, b: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">while</span> b:</div><div class="code-line">        a, b = b, a % b</div><div class="code-line">    <span class="tok-kw">return</span> a</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Проверка числа на простоту</h2>
+            <span class="task-id">Задача 2</span>
+        </div>
+        <div class="task-desc">Дано целое положительное число <b>n</b>. Определите, является ли оно простым.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>12</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n = 3</td>
+            <td>True</td>
+        </tr>
+        <tr>
+            <td>n = 4</td>
+            <td>False</td>
+        </tr>
+        <tr>
+            <td>n = 1</td>
+            <td>False</td>
+        </tr>
+        <tr>
+            <td>n = 999999937</td>
+            <td>True</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    <span class="tok-kw">if</span> n &lt;= 1:</div><div class="code-line">        <span class="tok-kw">return</span> <span class="tok-const">False</span></div><div class="code-line">    <span class="tok-kw">if</span> n &lt;= 3:</div><div class="code-line">        <span class="tok-kw">return</span> <span class="tok-const">True</span></div><div class="code-line">    <span class="tok-kw">if</span> n % 2 == 0 <span class="tok-kw">or</span> n % 3 == 0:</div><div class="code-line">        <span class="tok-kw">return</span> <span class="tok-const">False</span></div><div class="code-line">    i = 5</div><div class="code-line">    <span class="tok-kw">while</span> i * i &lt;= n:</div><div class="code-line">        <span class="tok-kw">if</span> n % i == 0 <span class="tok-kw">or</span> n % (i + 2) == 0:</div><div class="code-line">            <span class="tok-kw">return</span> <span class="tok-const">False</span></div><div class="code-line">        i += 6</div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-const">True</span></div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Количество общих делителей</h2>
+            <span class="task-id">Задача 3</span>
+        </div>
+        <div class="task-desc">Даны два натуральных числа <b>a</b> и <b>b</b>. Найдите количество их общих делителей.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; a, b &le; 10<sup>9</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>a = 12<br>b = 18</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>a = 100<br>b = 100</td>
+            <td>9</td>
+        </tr>
+        <tr>
+            <td>a = 13<br>b = 17</td>
+            <td>1</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">import</span> <span class="tok-bi">math</span></div><div class="code-line">&nbsp;</div><div class="code-line"><span class="tok-kw">def</span> solution(a: <span class="tok-bi">int</span>, b: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    g = <span class="tok-bi">math</span>.gcd(a, b)</div><div class="code-line">    count = 0</div><div class="code-line">    i = 1</div><div class="code-line">    <span class="tok-kw">while</span> i * i &lt;= g:</div><div class="code-line">        <span class="tok-kw">if</span> g % i == 0:</div><div class="code-line">            count += 1</div><div class="code-line">            <span class="tok-kw">if</span> i * i != g:</div><div class="code-line">                count += 1</div><div class="code-line">        i += 1</div><div class="code-line">    <span class="tok-kw">return</span> count</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">K-тое простое число</h2>
+            <span class="task-id">Задача 4</span>
+        </div>
+        <div class="task-desc">Дано натуральное число <b>k</b>. Найдите <b>k</b>-тое простое число.<br><br>Считайте, что число 2 &mdash; это первое простое число.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; k &le; 10<sup>5</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>k = 1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>k = 5</td>
+            <td>11</td>
+        </tr>
+        <tr>
+            <td>k = 10</td>
+            <td>29</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(k: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">if</span> k &lt; 1: <span class="tok-kw">return</span> 0</div><div class="code-line">    limit = 2000000</div><div class="code-line">    primes = [<span class="tok-const">True</span>] * limit</div><div class="code-line">    primes[0] = primes[1] = <span class="tok-const">False</span></div><div class="code-line">    count = 0</div><div class="code-line">    <span class="tok-kw">for</span> p <span class="tok-kw">in</span> <span class="tok-bi">range</span>(2, limit):</div><div class="code-line">        <span class="tok-kw">if</span> primes[p]:</div><div class="code-line">            count += 1</div><div class="code-line">            <span class="tok-kw">if</span> count == k:</div><div class="code-line">                <span class="tok-kw">return</span> p</div><div class="code-line">            <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(p * p, limit, p):</div><div class="code-line">                primes[i] = <span class="tok-const">False</span></div><div class="code-line">    <span class="tok-kw">return</span> -1</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Длина наибольшей правильной скобочной подстроки</h2>
+            <span class="task-id">Задача 5</span>
+        </div>
+        <div class="task-desc">Дана строка <b>s</b>, состоящая из символов <b>'('</b> и <b>')'</b>. Найдите длину наибольшей правильной скобочной подстроки.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; |s| &le; 10<sup>6</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>s = "(()"</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>s = ")()())"</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>s = ""</td>
+            <td>0</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(s: <span class="tok-bi">str</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    stack = [-1]</div><div class="code-line">    max_len = 0</div><div class="code-line">    <span class="tok-kw">for</span> i, char <span class="tok-kw">in</span> <span class="tok-bi">enumerate</span>(s):</div><div class="code-line">        <span class="tok-kw">if</span> char == <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'('</span>:</div><div class="code-line">            stack.append(i)</div><div class="code-line">        <span class="tok-kw">else</span>:</div><div class="code-line">            stack.pop()</div><div class="code-line">            <span class="tok-kw">if</span> <span class="tok-kw">not</span> stack:</div><div class="code-line">                stack.append(i)</div><div class="code-line">            <span class="tok-kw">else</span>:</div><div class="code-line">                max_len = <span class="tok-bi">max</span>(max_len, i - stack[-1])</div><div class="code-line">    <span class="tok-kw">return</span> max_len</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Разворот односвязного списка</h2>
+            <span class="task-id">Задача 6</span>
+        </div>
+        <div class="task-desc">Дан односвязный список. Разверните его задом наперёд.<br><br>Разворот должен выполняться на месте (in-place), без создания новых узлов.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; None<br><br>head = ListNode(1, ListNode(2, ListNode(3, ListNode(4, ListNode(5)))))</td>
+            <td>5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; None</td>
+        </tr>
+        <tr>
+            <td>1 -&gt; 2 -&gt; None<br><br>head = ListNode(1, ListNode(2))</td>
+            <td>2 -&gt; 1 -&gt; None</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">class</span> ListNode:</div><div class="code-line">    <span class="tok-kw">def</span> __init__(self, val=0, next=<span class="tok-const">None</span>):</div><div class="code-line">        self.val = val</div><div class="code-line">        self.next = next</div><div class="code-line">&nbsp;</div><div class="code-line"><span class="tok-kw">def</span> solution(head: ListNode) -&gt; ListNode:</div><div class="code-line">    prev = <span class="tok-const">None</span></div><div class="code-line">    curr = head</div><div class="code-line">    <span class="tok-kw">while</span> curr:</div><div class="code-line">        nxt = curr.next</div><div class="code-line">        curr.next = prev</div><div class="code-line">        prev = curr</div><div class="code-line">        curr = nxt</div><div class="code-line">    <span class="tok-kw">return</span> prev</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Поиск цикла в связном списке</h2>
+            <span class="task-id">Задача 7</span>
+        </div>
+        <div class="task-desc">Дан односвязный список. Определите, содержит ли он цикл.<br><br>Цикл возникает, когда последний узел ссылается на один из предыдущих узлов.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>3 -&gt; 2 -&gt; 0 -&gt; -4 (цикл на 2)</td>
+            <td>True</td>
+        </tr>
+        <tr>
+            <td>1 -&gt; 2 -&gt; None</td>
+            <td>False</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(head: ListNode) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    slow = fast = head</div><div class="code-line">    <span class="tok-kw">while</span> fast <span class="tok-kw">and</span> fast.next:</div><div class="code-line">        slow = slow.next</div><div class="code-line">        fast = fast.next.next</div><div class="code-line">        <span class="tok-kw">if</span> slow == fast:</div><div class="code-line">            <span class="tok-kw">return</span> <span class="tok-const">True</span></div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-const">False</span></div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Слияние двух отсортированных списков</h2>
+            <span class="task-id">Задача 8</span>
+        </div>
+        <div class="task-desc">Даны два отсортированных по возрастанию односвязных списка. Объедините их в один новый отсортированный список.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n, m &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>list1 = 1-&gt;2-&gt;4<br>list2 = 1-&gt;3-&gt;4</td>
+            <td>1-&gt;1-&gt;2-&gt;3-&gt;4-&gt;4</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(list1: ListNode, list2: ListNode) -&gt; ListNode:</div><div class="code-line">    dummy = ListNode()</div><div class="code-line">    tail = dummy</div><div class="code-line">    <span class="tok-kw">while</span> list1 <span class="tok-kw">and</span> list2:</div><div class="code-line">        <span class="tok-kw">if</span> list1.val &lt;= list2.val:</div><div class="code-line">            tail.next = list1</div><div class="code-line">            list1 = list1.next</div><div class="code-line">        <span class="tok-kw">else</span>:</div><div class="code-line">            tail.next = list2</div><div class="code-line">            list2 = list2.next</div><div class="code-line">        tail = tail.next</div><div class="code-line">    tail.next = list1 <span class="tok-kw">if</span> list1 <span class="tok-kw">else</span> list2</div><div class="code-line">    <span class="tok-kw">return</span> dummy.next</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">История браузера</h2>
+            <span class="task-id">Задача 9</span>
+        </div>
+        <div class="task-desc">Реализуйте класс, который эмулирует работу кнопок "Назад" и "Вперёд" в браузере.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; steps &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>visit("google.com")<br>visit("facebook.com")<br>back(1)</td>
+            <td>"google.com"</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">class</span> BrowserHistory:</div><div class="code-line">    <span class="tok-kw">def</span> __init__(self, homepage: <span class="tok-bi">str</span>):</div><div class="code-line">        self.history = [homepage]</div><div class="code-line">        self.curr = 0</div><div class="code-line">&nbsp;</div><div class="code-line">    <span class="tok-kw">def</span> visit(self, url: <span class="tok-bi">str</span>) -&gt; <span class="tok-const">None</span>:</div><div class="code-line">        self.history = self.history[:self.curr + 1]</div><div class="code-line">        self.history.append(url)</div><div class="code-line">        self.curr += 1</div><div class="code-line">&nbsp;</div><div class="code-line">    <span class="tok-kw">def</span> back(self, steps: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">str</span>:</div><div class="code-line">        self.curr = <span class="tok-bi">max</span>(0, self.curr - steps)</div><div class="code-line">        <span class="tok-kw">return</span> self.history[self.curr]</div><div class="code-line">&nbsp;</div><div class="code-line">    <span class="tok-kw">def</span> forward(self, steps: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">str</span>:</div><div class="code-line">        self.curr = <span class="tok-bi">min</span>(<span class="tok-bi">len</span>(self.history) - 1, self.curr + steps)</div><div class="code-line">        <span class="tok-kw">return</span> self.history[self.curr]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Проверка палиндрома в связном списке</h2>
+            <span class="task-id">Задача 10</span>
+        </div>
+        <div class="task-desc">Дан односвязный список. Определите, является ли он палиндромом.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>1 -&gt; 2 -&gt; 2 -&gt; 1</td>
+            <td>True</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(head: ListNode) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    vals = []</div><div class="code-line">    curr = head</div><div class="code-line">    <span class="tok-kw">while</span> curr:</div><div class="code-line">        vals.append(curr.val)</div><div class="code-line">        curr = curr.next</div><div class="code-line">    <span class="tok-kw">return</span> vals == vals[::-1]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Валидация скобочной последовательности</h2>
+            <span class="task-id">Задача 11</span>
+        </div>
+        <div class="task-desc">Дана строка <b>s</b>, содержащая только символы скобок. Определите, является ли последовательность правильной.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; |s| &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>s = "()[]{}"</td>
+            <td>True</td>
+        </tr>
+        <tr>
+            <td>s = "(]"</td>
+            <td>False</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(s: <span class="tok-bi">str</span>) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    stack = []</div><div class="code-line">    mapping = {<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">')'</span>: <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'('</span>, <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'}'</span>: <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'{'</span>, <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">']'</span>: <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'['</span>}</div><div class="code-line">    <span class="tok-kw">for</span> char <span class="tok-kw">in</span> s:</div><div class="code-line">        <span class="tok-kw">if</span> char <span class="tok-kw">in</span> mapping:</div><div class="code-line">            top = stack.pop() <span class="tok-kw">if</span> stack <span class="tok-kw">else</span> <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'<span class="tok-comment">#'</span></span></div><div class="code-line">            <span class="tok-kw">if</span> mapping[char] != top:</div><div class="code-line">                <span class="tok-kw">return</span> <span class="tok-const">False</span></div><div class="code-line">        <span class="tok-kw">else</span>:</div><div class="code-line">            stack.append(char)</div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-kw">not</span> stack</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Реализация стека на массиве</h2>
+            <span class="task-id">Задача 12</span>
+        </div>
+        <div class="task-desc">Реализуйте структуру данных "Стек" с использованием динамического массива.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; operations &le; 1000</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>push(1), push(2), pop()</td>
+            <td>2</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">class</span> Stack:</div><div class="code-line">    <span class="tok-kw">def</span> __init__(self):</div><div class="code-line">        self.items = []</div><div class="code-line">    <span class="tok-kw">def</span> push(self, x: <span class="tok-bi">int</span>) -&gt; <span class="tok-const">None</span>:</div><div class="code-line">        self.items.append(x)</div><div class="code-line">    <span class="tok-kw">def</span> pop(self) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">        <span class="tok-kw">return</span> self.items.pop()</div><div class="code-line">    <span class="tok-kw">def</span> peek(self) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">        <span class="tok-kw">return</span> self.items[-1]</div><div class="code-line">    <span class="tok-kw">def</span> is_empty(self) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">        <span class="tok-kw">return</span> <span class="tok-bi">len</span>(self.items) == 0</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Реализация очереди на деке</h2>
+            <span class="task-id">Задача 13</span>
+        </div>
+        <div class="task-desc">Реализуйте структуру данных "Очередь" с использованием двусторонней очереди (дека).</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; operations &le; 1000</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>enqueue(1), enqueue(2), dequeue()</td>
+            <td>1</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> <span class="tok-bi">deque</span></div><div class="code-line"><span class="tok-kw">class</span> Queue:</div><div class="code-line">    <span class="tok-kw">def</span> __init__(self):</div><div class="code-line">        self.items = <span class="tok-bi">deque</span>()</div><div class="code-line">    <span class="tok-kw">def</span> enqueue(self, x: <span class="tok-bi">int</span>) -&gt; <span class="tok-const">None</span>:</div><div class="code-line">        self.items.append(x)</div><div class="code-line">    <span class="tok-kw">def</span> dequeue(self) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">        <span class="tok-kw">return</span> self.items.popleft()</div><div class="code-line">    <span class="tok-kw">def</span> front(self) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">        <span class="tok-kw">return</span> self.items[0]</div><div class="code-line">    <span class="tok-kw">def</span> is_empty(self) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">        <span class="tok-kw">return</span> <span class="tok-bi">len</span>(self.items) == 0</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Flood Fill (заливка)</h2>
+            <span class="task-id">Задача 14</span>
+        </div>
+        <div class="task-desc">Выполните заливку связной области пикселей одного цвета новым цветом.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; m, n &le; 50</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>image = [[1,1,1],[1,1,0],[1,0,1]]<br>sr=1, sc=1, color=2</td>
+            <td>[[2,2,2],[2,2,0],[2,0,1]]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(image: <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">int</span>]], sr: <span class="tok-bi">int</span>, sc: <span class="tok-bi">int</span>, new_color: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">int</span>]]:</div><div class="code-line">    color = image[sr][sc]</div><div class="code-line">    <span class="tok-kw">if</span> color == new_color: <span class="tok-kw">return</span> image</div><div class="code-line">    R, C = <span class="tok-bi">len</span>(image), <span class="tok-bi">len</span>(image[0])</div><div class="code-line">    <span class="tok-kw">def</span> dfs(r, c):</div><div class="code-line">        <span class="tok-kw">if</span> image[r][c] == color:</div><div class="code-line">            image[r][c] = new_color</div><div class="code-line">            <span class="tok-kw">if</span> r &gt;= 1: dfs(r-1, c)</div><div class="code-line">            <span class="tok-kw">if</span> r+1 &lt; R: dfs(r+1, c)</div><div class="code-line">            <span class="tok-kw">if</span> c &gt;= 1: dfs(r, c-1)</div><div class="code-line">            <span class="tok-kw">if</span> c+1 &lt; C: dfs(r, c+1)</div><div class="code-line">    dfs(sr, sc)</div><div class="code-line">    <span class="tok-kw">return</span> image</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Следующий больший элемент</h2>
+            <span class="task-id">Задача 15</span>
+        </div>
+        <div class="task-desc">Для каждого элемента найдите первый больший элемент справа от него.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [4, 5, 2, 10]</td>
+            <td>[5, 10, 10, -1]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    res = [-1] * <span class="tok-bi">len</span>(nums)</div><div class="code-line">    stack = []</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(<span class="tok-bi">len</span>(nums)-1, -1, -1):</div><div class="code-line">        <span class="tok-kw">while</span> stack <span class="tok-kw">and</span> stack[-1] &lt;= nums[i]:</div><div class="code-line">            stack.pop()</div><div class="code-line">        <span class="tok-kw">if</span> stack: res[i] = stack[-1]</div><div class="code-line">        stack.append(nums[i])</div><div class="code-line">    <span class="tok-kw">return</span> res</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Поиск дубликатов с хешированием</h2>
+            <span class="task-id">Задача 16</span>
+        </div>
+        <div class="task-desc">Определите, содержит ли массив дубликаты с помощью хэш-сета.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>5</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [1, 2, 3, 1]</td>
+            <td>True</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-bi">len</span>(nums) != <span class="tok-bi">len</span>(<span class="tok-bi">set</span>(nums))</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Подсчёт частоты элементов</h2>
+            <span class="task-id">Задача 17</span>
+        </div>
+        <div class="task-desc">Подсчитайте частоту каждого элемента и верните словарь.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>5</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [1, 2, 2, 3, 3, 3]</td>
+            <td>{1: 1, 2: 2, 3: 3}</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]:</div><div class="code-line">    freq = {}</div><div class="code-line">    <span class="tok-kw">for</span> x <span class="tok-kw">in</span> nums:</div><div class="code-line">        freq[x] = freq.get(x, 0) + 1</div><div class="code-line">    <span class="tok-kw">return</span> freq</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Двухсуммная задача (Two Sum)</h2>
+            <span class="task-id">Задача 18</span>
+        </div>
+        <div class="task-desc">Найдите два индекса чисел, дающих в сумме <b>target</b>.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">2 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [2, 7, 11, 15], target = 9</td>
+            <td>[0, 1]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>], target: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    seen = {}</div><div class="code-line">    <span class="tok-kw">for</span> i, num <span class="tok-kw">in</span> <span class="tok-bi">enumerate</span>(nums):</div><div class="code-line">        diff = target - num</div><div class="code-line">        <span class="tok-kw">if</span> diff <span class="tok-kw">in</span> seen: <span class="tok-kw">return</span> [seen[diff], i]</div><div class="code-line">        seen[num] = i</div><div class="code-line">    <span class="tok-kw">return</span> []</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Группировка анаграмм</h2>
+            <span class="task-id">Задача 19</span>
+        </div>
+        <div class="task-desc">Сгруппируйте слова, являющиеся анаграммами друг друга.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>strs = ["eat", "tea", "tan", "ate"]</td>
+            <td>[["eat", "tea", "ate"], ["tan"]]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(strs: <span class="tok-bi">list</span>[<span class="tok-bi">str</span>]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">str</span>]]:</div><div class="code-line">    groups = {}</div><div class="code-line">    <span class="tok-kw">for</span> s <span class="tok-kw">in</span> strs:</div><div class="code-line">        key = <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">''</span>.join(sorted(s))</div><div class="code-line">        groups.setdefault(key, []).append(s)</div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-bi">list</span>(groups.values())</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Бинарный поиск элемента</h2>
+            <span class="task-id">Задача 20</span>
+        </div>
+        <div class="task-desc">Найдите индекс элемента в отсортированном массиве.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [-1,0,3,5,9], target = 9</td>
+            <td>4</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>], target: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    low, high = 0, <span class="tok-bi">len</span>(nums) - 1</div><div class="code-line">    <span class="tok-kw">while</span> low &lt;= high:</div><div class="code-line">        mid = (low + high) // 2</div><div class="code-line">        <span class="tok-kw">if</span> nums[mid] == target: <span class="tok-kw">return</span> mid</div><div class="code-line">        <span class="tok-kw">elif</span> nums[mid] &lt; target: low = mid + 1</div><div class="code-line">        <span class="tok-kw">else</span>: high = mid - 1</div><div class="code-line">    <span class="tok-kw">return</span> -1</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Бинарный поиск позиции вставки</h2>
+            <span class="task-id">Задача 21</span>
+        </div>
+        <div class="task-desc">Найдите индекс вставки для сохранения сортировки.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [1, 3, 5, 6], target = 2</td>
+            <td>1</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>], target: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    low, high = 0, <span class="tok-bi">len</span>(nums) - 1</div><div class="code-line">    <span class="tok-kw">while</span> low &lt;= high:</div><div class="code-line">        mid = (low + high) // 2</div><div class="code-line">        <span class="tok-kw">if</span> nums[mid] == target: <span class="tok-kw">return</span> mid</div><div class="code-line">        <span class="tok-kw">elif</span> nums[mid] &lt; target: low = mid + 1</div><div class="code-line">        <span class="tok-kw">else</span>: high = mid - 1</div><div class="code-line">    <span class="tok-kw">return</span> low</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Поиск в ротированном массиве</h2>
+            <span class="task-id">Задача 22</span>
+        </div>
+        <div class="task-desc">Найдите элемент в отсортированном, но сдвинутом массиве.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [4,5,6,7,0,1,2], target = 0</td>
+            <td>4</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>], target: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    low, high = 0, <span class="tok-bi">len</span>(nums) - 1</div><div class="code-line">    <span class="tok-kw">while</span> low &lt;= high:</div><div class="code-line">        mid = (low + high) // 2</div><div class="code-line">        <span class="tok-kw">if</span> nums[mid] == target: <span class="tok-kw">return</span> mid</div><div class="code-line">        <span class="tok-kw">if</span> nums[low] &lt;= nums[mid]:</div><div class="code-line">            <span class="tok-kw">if</span> nums[low] &lt;= target &lt; nums[mid]: high = mid - 1</div><div class="code-line">            <span class="tok-kw">else</span>: low = mid + 1</div><div class="code-line">        <span class="tok-kw">else</span>:</div><div class="code-line">            <span class="tok-kw">if</span> nums[mid] &lt; target &lt;= nums[high]: low = mid + 1</div><div class="code-line">            <span class="tok-kw">else</span>: high = mid - 1</div><div class="code-line">    <span class="tok-kw">return</span> -1</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">QuickSelect (k-тая порядковая статистика)</h2>
+            <span class="task-id">Задача 23</span>
+        </div>
+        <div class="task-desc">Найдите k-тый наименьший элемент массива алгоритмом QuickSelect.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [3,2,1,5,6,4], k = 2</td>
+            <td>2</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>], k: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">def</span> partition(l, r):</div><div class="code-line">        pivot = nums[r]</div><div class="code-line">        i = l</div><div class="code-line">        <span class="tok-kw">for</span> j <span class="tok-kw">in</span> <span class="tok-bi">range</span>(l, r):</div><div class="code-line">            <span class="tok-kw">if</span> nums[j] &lt;= pivot:</div><div class="code-line">                nums[i], nums[j] = nums[j], nums[i]</div><div class="code-line">                i += 1</div><div class="code-line">        nums[i], nums[r] = nums[r], nums[i]</div><div class="code-line">        <span class="tok-kw">return</span> i</div><div class="code-line">    target = k - 1</div><div class="code-line">    l, r = 0, <span class="tok-bi">len</span>(nums) - 1</div><div class="code-line">    <span class="tok-kw">while</span> l &lt;= r:</div><div class="code-line">        p = partition(l, r)</div><div class="code-line">        <span class="tok-kw">if</span> p == target: <span class="tok-kw">return</span> nums[p]</div><div class="code-line">        <span class="tok-kw">elif</span> p &lt; target: l = p + 1</div><div class="code-line">        <span class="tok-kw">else</span>: r = p - 1</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Сортировка вставками</h2>
+            <span class="task-id">Задача 24</span>
+        </div>
+        <div class="task-desc">Отсортируйте массив алгоритмом Insertion Sort и верните число перестановок.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [1, 3, 2, 5, 4]</td>
+            <td>2</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    swaps = 0</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(1, <span class="tok-bi">len</span>(nums)):</div><div class="code-line">        key = nums[i]</div><div class="code-line">        j = i - 1</div><div class="code-line">        <span class="tok-kw">while</span> j &gt;= 0 <span class="tok-kw">and</span> nums[j] &gt; key:</div><div class="code-line">            nums[j+1] = nums[j]</div><div class="code-line">            j -= 1</div><div class="code-line">            swaps += 1</div><div class="code-line">        nums[j+1] = key</div><div class="code-line">    <span class="tok-kw">return</span> swaps</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Слияние двух отсортированных массивов</h2>
+            <span class="task-id">Задача 25</span>
+        </div>
+        <div class="task-desc">Объедините два отсортированных массива в один общий.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n, m &le; 10<sup>5</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>arr1 = [0,2,4], arr2 = [1,3]</td>
+            <td>[0,1,2,3,4]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(arr1: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>], arr2: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    res = []</div><div class="code-line">    i = j = 0</div><div class="code-line">    <span class="tok-kw">while</span> i &lt; <span class="tok-bi">len</span>(arr1) <span class="tok-kw">and</span> j &lt; <span class="tok-bi">len</span>(arr2):</div><div class="code-line">        <span class="tok-kw">if</span> arr1[i] &lt;= arr2[j]:</div><div class="code-line">            res.append(arr1[i]); i += 1</div><div class="code-line">        <span class="tok-kw">else</span>:</div><div class="code-line">            res.append(arr2[j]); j += 1</div><div class="code-line">    res.extend(arr1[i:])</div><div class="code-line">    res.extend(arr2[j:])</div><div class="code-line">    <span class="tok-kw">return</span> res</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Сортировка слиянием</h2>
+            <span class="task-id">Задача 26</span>
+        </div>
+        <div class="task-desc">Реализуйте стабильный алгоритм Merge Sort.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>5</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [5, 2, 8, 1]</td>
+            <td>[1, 2, 5, 8]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-bi">len</span>(nums) &lt;= 1: <span class="tok-kw">return</span> nums</div><div class="code-line">    mid = <span class="tok-bi">len</span>(nums) // 2</div><div class="code-line">    left = solution(nums[:mid])</div><div class="code-line">    right = solution(nums[mid:])</div><div class="code-line">    res, i, j = [], 0, 0</div><div class="code-line">    <span class="tok-kw">while</span> i &lt; <span class="tok-bi">len</span>(left) <span class="tok-kw">and</span> j &lt; <span class="tok-bi">len</span>(right):</div><div class="code-line">        <span class="tok-kw">if</span> left[i] &lt;= right[j]: res.append(left[i]); i += 1</div><div class="code-line">        <span class="tok-kw">else</span>: res.append(right[j]); j += 1</div><div class="code-line">    res.extend(left[i:])</div><div class="code-line">    res.extend(right[j:])</div><div class="code-line">    <span class="tok-kw">return</span> res</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Быстрая сортировка</h2>
+            <span class="task-id">Задача 27</span>
+        </div>
+        <div class="task-desc">Реализуйте алгоритм быстрой сортировки (Quick Sort).</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>5</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [10, 7, 8, 1]</td>
+            <td>[1, 7, 8, 10]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-bi">len</span>(nums) &lt;= 1: <span class="tok-kw">return</span> nums</div><div class="code-line">    pivot = nums[<span class="tok-bi">len</span>(nums) // 2]</div><div class="code-line">    left = [x <span class="tok-kw">for</span> x <span class="tok-kw">in</span> nums <span class="tok-kw">if</span> x &lt; pivot]</div><div class="code-line">    middle = [x <span class="tok-kw">for</span> x <span class="tok-kw">in</span> nums <span class="tok-kw">if</span> x == pivot]</div><div class="code-line">    right = [x <span class="tok-kw">for</span> x <span class="tok-kw">in</span> nums <span class="tok-kw">if</span> x &gt; pivot]</div><div class="code-line">    <span class="tok-kw">return</span> solution(left) + middle + solution(right)</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Пирамидальная сортировка</h2>
+            <span class="task-id">Задача 28</span>
+        </div>
+        <div class="task-desc">Реализуйте алгоритм сортировки кучей (Heap Sort).</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>5</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [12, 11, 13, 5]</td>
+            <td>[5, 11, 12, 13]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    <span class="tok-kw">def</span> heapify(n, i):</div><div class="code-line">        largest = i</div><div class="code-line">        l, r = 2 * i + 1, 2 * i + 2</div><div class="code-line">        <span class="tok-kw">if</span> l &lt; n <span class="tok-kw">and</span> nums[i] &lt; nums[l]: largest = l</div><div class="code-line">        <span class="tok-kw">if</span> r &lt; n <span class="tok-kw">and</span> nums[largest] &lt; nums[r]: largest = r</div><div class="code-line">        <span class="tok-kw">if</span> largest != i:</div><div class="code-line">            nums[i], nums[largest] = nums[largest], nums[i]</div><div class="code-line">            heapify(n, largest)</div><div class="code-line">    n = <span class="tok-bi">len</span>(nums)</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n // 2 - 1, -1, -1): heapify(n, i)</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n - 1, 0, -1):</div><div class="code-line">        nums[i], nums[0] = nums[0], nums[i]</div><div class="code-line">        heapify(i, 0)</div><div class="code-line">    <span class="tok-kw">return</span> nums</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Список смежности из рёбер</h2>
+            <span class="task-id">Задача 29</span>
+        </div>
+        <div class="task-desc">Постройте список смежности неориентированного графа.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n = 3, edges = [(0,1), (1,2)]</td>
+            <td>{0: [1], 1: [0,2], 2: [1]}</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, edges: <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]) -&gt; <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]]:</div><div class="code-line">    adj = {i: [] <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n)}</div><div class="code-line">    <span class="tok-kw">for</span> u, v <span class="tok-kw">in</span> edges:</div><div class="code-line">        adj[u].append(v)</div><div class="code-line">        adj[v].append(u)</div><div class="code-line">    <span class="tok-kw">return</span> adj</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Матрица смежности из списка рёбер</h2>
+            <span class="task-id">Задача 30</span>
+        </div>
+        <div class="task-desc">Постройте матрицу смежности неориентированного графа.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n = 3, edges = [(0,1), (1,2)]</td>
+            <td>[[0,1,0],[1,0,1],[0,1,0]]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, edges: <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">int</span>]]:</div><div class="code-line">    matrix = [[0] * n <span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n)]</div><div class="code-line">    <span class="tok-kw">for</span> u, v <span class="tok-kw">in</span> edges:</div><div class="code-line">        matrix[u][v] = 1</div><div class="code-line">        matrix[v][u] = 1</div><div class="code-line">    <span class="tok-kw">return</span> matrix</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Список рёбер из матрицы смежности</h2>
+            <span class="task-id">Задача 31</span>
+        </div>
+        <div class="task-desc">Постройте список ребер из матрицы смежности неориентированного графа.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>adj = [[0,1],[1,0]]</td>
+            <td>[(0,1)]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, adj: <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">int</span>]]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]:</div><div class="code-line">    edges = []</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n):</div><div class="code-line">        <span class="tok-kw">for</span> j <span class="tok-kw">in</span> <span class="tok-bi">range</span>(i+1, n):</div><div class="code-line">            <span class="tok-kw">if</span> adj[i][j] == 1: edges.append((i, j))</div><div class="code-line">    <span class="tok-kw">return</span> edges</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Список смежности ориентированного графа</h2>
+            <span class="task-id">Задача 32</span>
+        </div>
+        <div class="task-desc">Постройте список смежности для направленного (ориентированного) графа.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n = 3, edges = [(0,1), (1,2)]</td>
+            <td>{0: [1], 1: [2], 2: []}</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, edges: <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]) -&gt; <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]]:</div><div class="code-line">    adj = {i: [] <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n)}</div><div class="code-line">    <span class="tok-kw">for</span> u, v <span class="tok-kw">in</span> edges:</div><div class="code-line">        adj[u].append(v)</div><div class="code-line">    <span class="tok-kw">return</span> adj</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Список смежности взвешенного графа</h2>
+            <span class="task-id">Задача 33</span>
+        </div>
+        <div class="task-desc">Постройте список смежности неориентированного взвешенного графа.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n = 3, edges = [(0,1,5)]</td>
+            <td>{0: [(1,5)], 1: [(0,5)], 2: []}</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, edges: <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]) -&gt; <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]]:</div><div class="code-line">    adj = {i: [] <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n)}</div><div class="code-line">    <span class="tok-kw">for</span> u, v, w <span class="tok-kw">in</span> edges:</div><div class="code-line">        adj[u].append((v, w))</div><div class="code-line">        adj[v].append((u, w))</div><div class="code-line">    <span class="tok-kw">return</span> adj</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Матрица инцидентности из списка рёбер</h2>
+            <span class="task-id">Задача 34</span>
+        </div>
+        <div class="task-desc">Постройте матрицу инцидентности по вершинам и ребрам.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n=3, edges=[(0,1), (1,2)]</td>
+            <td>[[1,0],[1,1],[0,1]]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, edges: <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">int</span>]]:</div><div class="code-line">    m = <span class="tok-bi">len</span>(edges)</div><div class="code-line">    matrix = [[0] * m <span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n)]</div><div class="code-line">    <span class="tok-kw">for</span> idx, (u, v) <span class="tok-kw">in</span> <span class="tok-bi">enumerate</span>(edges):</div><div class="code-line">        matrix[u][idx] = 1</div><div class="code-line">        matrix[v][idx] = 1</div><div class="code-line">    <span class="tok-kw">return</span> matrix</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">DFS обход графа</h2>
+            <span class="task-id">Задача 35</span>
+        </div>
+        <div class="task-desc">Выполните обход графа в глубину (Depth-First Search) со стартовой вершины.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>graph = {0:[1,2],1:[0],2:[0]}, start = 0</td>
+            <td>[0, 1, 2]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(graph: <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]], start: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    visited = <span class="tok-bi">set</span>()</div><div class="code-line">    order = []</div><div class="code-line">    <span class="tok-kw">def</span> dfs(node):</div><div class="code-line">        visited.add(node)</div><div class="code-line">        order.append(node)</div><div class="code-line">        <span class="tok-kw">for</span> neighbor <span class="tok-kw">in</span> graph.get(node, []):</div><div class="code-line">            <span class="tok-kw">if</span> neighbor <span class="tok-kw">not</span> <span class="tok-kw">in</span> visited: dfs(neighbor)</div><div class="code-line">    dfs(start)</div><div class="code-line">    <span class="tok-kw">return</span> order</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Компоненты связности</h2>
+            <span class="task-id">Задача 36</span>
+        </div>
+        <div class="task-desc">Найдите все компоненты связности неориентированного граха.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>graph = {0:[1],1:[0],2:[]}, n = 3</td>
+            <td>[[0,1],[2]]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(graph: <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]], n: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">int</span>]]:</div><div class="code-line">    visited = <span class="tok-bi">set</span>()</div><div class="code-line">    components = []</div><div class="code-line">    <span class="tok-kw">for</span> node <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n):</div><div class="code-line">        <span class="tok-kw">if</span> node <span class="tok-kw">not</span> <span class="tok-kw">in</span> visited:</div><div class="code-line">            comp = []</div><div class="code-line">            stack = [node]</div><div class="code-line">            <span class="tok-kw">while</span> stack:</div><div class="code-line">                curr = stack.pop()</div><div class="code-line">                <span class="tok-kw">if</span> curr <span class="tok-kw">not</span> <span class="tok-kw">in</span> visited:</div><div class="code-line">                    visited.add(curr)</div><div class="code-line">                    comp.append(curr)</div><div class="code-line">                    <span class="tok-kw">for</span> nxt <span class="tok-kw">in</span> graph.get(curr, []):</div><div class="code-line">                        <span class="tok-kw">if</span> nxt <span class="tok-kw">not</span> <span class="tok-kw">in</span> visited: stack.append(nxt)</div><div class="code-line">            components.append(sorted(comp))</div><div class="code-line">    <span class="tok-kw">return</span> components</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Топологическая сортировка</h2>
+            <span class="task-id">Задача 37</span>
+        </div>
+        <div class="task-desc">Выполните топологическую сортировку ориентированного ациклического графа (DAG).</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>graph = {2:[3], 3:[]}, n = 4</td>
+            <td>[2, 3, 0, 1]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(graph: <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]], n: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    visited = <span class="tok-bi">set</span>()</div><div class="code-line">    stack = []</div><div class="code-line">    <span class="tok-kw">def</span> dfs(node):</div><div class="code-line">        visited.add(node)</div><div class="code-line">        <span class="tok-kw">for</span> nxt <span class="tok-kw">in</span> graph.get(node, []):</div><div class="code-line">            <span class="tok-kw">if</span> nxt <span class="tok-kw">not</span> <span class="tok-kw">in</span> visited: dfs(nxt)</div><div class="code-line">        stack.append(node)</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n):</div><div class="code-line">        <span class="tok-kw">if</span> i <span class="tok-kw">not</span> <span class="tok-kw">in</span> visited: dfs(i)</div><div class="code-line">    <span class="tok-kw">return</span> stack[::-1]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Проверка графа на ацикличность</h2>
+            <span class="task-id">Задача 38</span>
+        </div>
+        <div class="task-desc">Определите, содержит ли ориентированный граф циклы.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>graph = {0:[1], 1:[2], 2:[0]}</td>
+            <td>False</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(graph: <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]], n: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    state = [0] * n <span class="tok-comment"># 0=unvisited, 1=visiting, 2=visited</span></div><div class="code-line">    <span class="tok-kw">def</span> has_cycle(u):</div><div class="code-line">        state[u] = 1</div><div class="code-line">        <span class="tok-kw">for</span> v <span class="tok-kw">in</span> graph.get(u, []):</div><div class="code-line">            <span class="tok-kw">if</span> state[v] == 1: <span class="tok-kw">return</span> <span class="tok-const">True</span></div><div class="code-line">            <span class="tok-kw">if</span> state[v] == 0 <span class="tok-kw">and</span> has_cycle(v): <span class="tok-kw">return</span> <span class="tok-const">True</span></div><div class="code-line">        state[u] = 2</div><div class="code-line">        <span class="tok-kw">return</span> <span class="tok-const">False</span></div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n):</div><div class="code-line">        <span class="tok-kw">if</span> state[i] == 0 <span class="tok-kw">and</span> has_cycle(i): <span class="tok-kw">return</span> <span class="tok-const">False</span></div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-const">True</span></div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">BFS обход графа</h2>
+            <span class="task-id">Задача 39</span>
+        </div>
+        <div class="task-desc">Выполните обход графа в ширину (Breadth-First Search).</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>graph = {0:[1,2],1:[0],2:[0]}, start = 0</td>
+            <td>[0, 1, 2]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> <span class="tok-bi">deque</span></div><div class="code-line"><span class="tok-kw">def</span> solution(graph: <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]], start: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    visited = {start}</div><div class="code-line">    queue = <span class="tok-bi">deque</span>([start])</div><div class="code-line">    order = []</div><div class="code-line">    <span class="tok-kw">while</span> queue:</div><div class="code-line">        curr = queue.popleft()</div><div class="code-line">        order.append(curr)</div><div class="code-line">        <span class="tok-kw">for</span> nxt <span class="tok-kw">in</span> graph.get(curr, []):</div><div class="code-line">            <span class="tok-kw">if</span> nxt <span class="tok-kw">not</span> <span class="tok-kw">in</span> visited:</div><div class="code-line">                visited.add(nxt)</div><div class="code-line">                queue.append(nxt)</div><div class="code-line">    <span class="tok-kw">return</span> order</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Кратчайший путь в невзвешенном графе</h2>
+            <span class="task-id">Задача 40</span>
+        </div>
+        <div class="task-desc">Найдите кратчайший путь между вершинами с помощью BFS.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>graph = {0:[1,2], 1:[3], 2:[3]}, start=0, end=3</td>
+            <td>[0, 1, 3]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> <span class="tok-bi">deque</span></div><div class="code-line"><span class="tok-kw">def</span> solution(graph: <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]], start: <span class="tok-bi">int</span>, end: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    <span class="tok-kw">if</span> start == end: <span class="tok-kw">return</span> [start]</div><div class="code-line">    queue = <span class="tok-bi">deque</span>([[start]])</div><div class="code-line">    visited = {start}</div><div class="code-line">    <span class="tok-kw">while</span> queue:</div><div class="code-line">        path = queue.popleft()</div><div class="code-line">        node = path[-1]</div><div class="code-line">        <span class="tok-kw">if</span> node == end: <span class="tok-kw">return</span> path</div><div class="code-line">        <span class="tok-kw">for</span> nxt <span class="tok-kw">in</span> graph.get(node, []):</div><div class="code-line">            <span class="tok-kw">if</span> nxt <span class="tok-kw">not</span> <span class="tok-kw">in</span> visited:</div><div class="code-line">                visited.add(nxt)</div><div class="code-line">                queue.append(path + [nxt])</div><div class="code-line">    <span class="tok-kw">return</span> []</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">MST алгоритм Прима</h2>
+            <span class="task-id">Задача 41</span>
+        </div>
+        <div class="task-desc">Найдите суммарный минимальный остовный вес дерева (MST) по алгоритму Прима.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n=4, graph={0:[(1,1)]}</td>
+            <td>6</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">import</span> <span class="tok-bi">heapq</span></div><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, graph: <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]]) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    mst_weight = 0</div><div class="code-line">    visited = [<span class="tok-const">False</span>] * n</div><div class="code-line">    pq = [(0, 0)]</div><div class="code-line">    count = 0</div><div class="code-line">    <span class="tok-kw">while</span> pq <span class="tok-kw">and</span> count &lt; n:</div><div class="code-line">        w, u = <span class="tok-bi">heapq</span>.heappop(pq)</div><div class="code-line">        <span class="tok-kw">if</span> visited[u]: continue</div><div class="code-line">        visited[u] = <span class="tok-const">True</span></div><div class="code-line">        mst_weight += w</div><div class="code-line">        count += 1</div><div class="code-line">        <span class="tok-kw">for</span> v, weight <span class="tok-kw">in</span> graph.get(u, []):</div><div class="code-line">            <span class="tok-kw">if</span> <span class="tok-kw">not</span> visited[v]: <span class="tok-bi">heapq</span>.heappush(pq, (weight, v))</div><div class="code-line">    <span class="tok-kw">return</span> mst_weight</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Алгоритм Дейкстры</h2>
+            <span class="task-id">Задача 42</span>
+        </div>
+        <div class="task-desc">Найдите кратчайшие расстояния от стартовой вершины ко всем остальным.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>3</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n=4, graph={0:[(1,1),(2,4)]}, start=0</td>
+            <td>[0,1,3,4]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">import</span> <span class="tok-bi">heapq</span></div><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, graph: <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]], start: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    dist = [<span class="tok-bi">float</span>(<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'inf'</span>)] * n</div><div class="code-line">    dist[start] = 0</div><div class="code-line">    pq = [(0, start)]</div><div class="code-line">    <span class="tok-kw">while</span> pq:</div><div class="code-line">        d, u = <span class="tok-bi">heapq</span>.heappop(pq)</div><div class="code-line">        <span class="tok-kw">if</span> d &gt; dist[u]: continue</div><div class="code-line">        <span class="tok-kw">for</span> v, w <span class="tok-kw">in</span> graph.get(u, []):</div><div class="code-line">            <span class="tok-kw">if</span> dist[u] + w &lt; dist[v]:</div><div class="code-line">                dist[v] = dist[u] + w</div><div class="code-line">                <span class="tok-bi">heapq</span>.heappush(pq, (dist[v], v))</div><div class="code-line">    <span class="tok-kw">return</span> [x <span class="tok-kw">if</span> x != <span class="tok-bi">float</span>(<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'inf'</span>) <span class="tok-kw">else</span> -1 <span class="tok-kw">for</span> x <span class="tok-kw">in</span> dist]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Алгоритм Беллмана-Форда</h2>
+            <span class="task-id">Задача 43</span>
+        </div>
+        <div class="task-desc">Найдите кратчайшие пути с поддержкой отрицательных весов рёбер.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n=4, edges=[(0,1,1)], start=0</td>
+            <td>[0,1,3,6]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, edges: <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>, <span class="tok-bi">int</span>]], start: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>] | <span class="tok-const">None</span>:</div><div class="code-line">    dist = [<span class="tok-bi">float</span>(<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'inf'</span>)] * n</div><div class="code-line">    dist[start] = 0</div><div class="code-line">    <span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n - 1):</div><div class="code-line">        <span class="tok-kw">for</span> u, v, w <span class="tok-kw">in</span> edges:</div><div class="code-line">            <span class="tok-kw">if</span> dist[u] != <span class="tok-bi">float</span>(<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'inf'</span>) <span class="tok-kw">and</span> dist[u] + w &lt; dist[v]:</div><div class="code-line">                dist[v] = dist[u] + w</div><div class="code-line">    <span class="tok-kw">for</span> u, v, w <span class="tok-kw">in</span> edges:</div><div class="code-line">        <span class="tok-kw">if</span> dist[u] != <span class="tok-bi">float</span>(<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'inf'</span>) <span class="tok-kw">and</span> dist[u] + w &lt; dist[v]: <span class="tok-kw">return</span> <span class="tok-const">None</span></div><div class="code-line">    <span class="tok-kw">return</span> [x <span class="tok-kw">if</span> x != <span class="tok-bi">float</span>(<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'inf'</span>) <span class="tok-kw">else</span> -1 <span class="tok-kw">for</span> x <span class="tok-kw">in</span> dist]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Алгоритм Флойда-Уоршелла</h2>
+            <span class="task-id">Задача 44</span>
+        </div>
+        <div class="task-desc">Найдите кратчайшие расстояния между всеми парами вершин графа.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>adj = [[0,3,inf],[inf,0,1],[2,inf,0]]</td>
+            <td>[[0,3,4],[3,0,1],[2,5,0]]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(adj: <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">float</span>]]) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">list</span>[<span class="tok-bi">float</span>]]:</div><div class="code-line">    n = <span class="tok-bi">len</span>(adj)</div><div class="code-line">    dist = [row[:] <span class="tok-kw">for</span> row <span class="tok-kw">in</span> adj]</div><div class="code-line">    <span class="tok-kw">for</span> k <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n):</div><div class="code-line">        <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n):</div><div class="code-line">            <span class="tok-kw">for</span> j <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n):</div><div class="code-line">                <span class="tok-kw">if</span> dist[i][k] + dist[k][j] &lt; dist[i][j]:</div><div class="code-line">                    dist[i][j] = dist[i][k] + dist[k][j]</div><div class="code-line">    <span class="tok-kw">return</span> dist</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Проверка цикла отрицательного веса</h2>
+            <span class="task-id">Задача 45</span>
+        </div>
+        <div class="task-desc">Определите, содержит ли взвешенный граф цикл отрицательного веса.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n=3, edges=[(0,1,1),(1,2,-5),(2,0,1)]</td>
+            <td>True</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>, edges: <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    dist = [0] * n</div><div class="code-line">    <span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n - 1):</div><div class="code-line">        <span class="tok-kw">for</span> u, v, w <span class="tok-kw">in</span> edges:</div><div class="code-line">            <span class="tok-kw">if</span> dist[u] + w &lt; dist[v]: dist[v] = dist[u] + w</div><div class="code-line">    <span class="tok-kw">for</span> u, v, w <span class="tok-kw">in</span> edges:</div><div class="code-line">        <span class="tok-kw">if</span> dist[u] + w &lt; dist[v]: <span class="tok-kw">return</span> <span class="tok-const">True</span></div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-const">False</span></div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Прямой обход дерева (Preorder)</h2>
+            <span class="task-id">Задача 46</span>
+        </div>
+        <div class="task-desc">Реализуйте обход бинарного дерева по схеме: корень-левый-правый.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(1, TreeNode(2), TreeNode(3))</td>
+            <td>[1,2,3]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    res = []</div><div class="code-line">    <span class="tok-kw">def</span> traversal(node):</div><div class="code-line">        <span class="tok-kw">if</span> node:</div><div class="code-line">            res.append(node.val)</div><div class="code-line">            traversal(node.left)</div><div class="code-line">            traversal(node.right)</div><div class="code-line">    traversal(root)</div><div class="code-line">    <span class="tok-kw">return</span> res</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Центрированный обход дерева (Inorder)</h2>
+            <span class="task-id">Задача 47</span>
+        </div>
+        <div class="task-desc">Реализуйте обход бинарного дерева по схеме: левый-корень-правый.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(1, TreeNode(2), TreeNode(3))</td>
+            <td>[2,1,3]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    res = []</div><div class="code-line">    <span class="tok-kw">def</span> traversal(node):</div><div class="code-line">        <span class="tok-kw">if</span> node:</div><div class="code-line">            traversal(node.left)</div><div class="code-line">            res.append(node.val)</div><div class="code-line">            traversal(node.right)</div><div class="code-line">    traversal(root)</div><div class="code-line">    <span class="tok-kw">return</span> res</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Обратный обход дерева (Postorder)</h2>
+            <span class="task-id">Задача 48</span>
+        </div>
+        <div class="task-desc">Реализуйте обход бинарного дерева по схеме: левый-правый-корень.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(1, TreeNode(2), TreeNode(3))</td>
+            <td>[2,3,1]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    res = []</div><div class="code-line">    <span class="tok-kw">def</span> traversal(node):</div><div class="code-line">        <span class="tok-kw">if</span> node:</div><div class="code-line">            traversal(node.left)</div><div class="code-line">            traversal(node.right)</div><div class="code-line">            res.append(node.val)</div><div class="code-line">    traversal(root)</div><div class="code-line">    <span class="tok-kw">return</span> res</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Уровневый обход дерева (BFS)</h2>
+            <span class="task-id">Задача 49</span>
+        </div>
+        <div class="task-desc">Выполните уровневый обход вершин дерева сверху вниз.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(1, TreeNode(2), TreeNode(5))</td>
+            <td>[1,2,5]</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> <span class="tok-bi">deque</span></div><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]:</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> root: <span class="tok-kw">return</span> []</div><div class="code-line">    res, queue = [], <span class="tok-bi">deque</span>([root])</div><div class="code-line">    <span class="tok-kw">while</span> queue:</div><div class="code-line">        curr = queue.popleft()</div><div class="code-line">        res.append(curr.val)</div><div class="code-line">        <span class="tok-kw">if</span> curr.left: queue.append(curr.left)</div><div class="code-line">        <span class="tok-kw">if</span> curr.right: queue.append(curr.right)</div><div class="code-line">    <span class="tok-kw">return</span> res</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Высота дерева</h2>
+            <span class="task-id">Задача 50</span>
+        </div>
+        <div class="task-desc">Найдите максимальную высоту бинарного дерева.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(1, TreeNode(2, TreeNode(4)))</td>
+            <td>3</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> root: <span class="tok-kw">return</span> 0</div><div class="code-line">    <span class="tok-kw">return</span> 1 + <span class="tok-bi">max</span>(solution(root.left), solution(root.right))</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Ширина дерева</h2>
+            <span class="task-id">Задача 51</span>
+        </div>
+        <div class="task-desc">Найдите максимальную ширину (количество элементов на одном уровне) дерева.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(1, TreeNode(2), TreeNode(3))</td>
+            <td>2</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> <span class="tok-bi">deque</span></div><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> root: <span class="tok-kw">return</span> 0</div><div class="code-line">    max_width = 0</div><div class="code-line">    queue = <span class="tok-bi">deque</span>([root])</div><div class="code-line">    <span class="tok-kw">while</span> queue:</div><div class="code-line">        level_size = <span class="tok-bi">len</span>(queue)</div><div class="code-line">        max_width = <span class="tok-bi">max</span>(max_width, level_size)</div><div class="code-line">        <span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-bi">range</span>(level_size):</div><div class="code-line">            curr = queue.popleft()</div><div class="code-line">            <span class="tok-kw">if</span> curr.left: queue.append(curr.left)</div><div class="code-line">            <span class="tok-kw">if</span> curr.right: queue.append(curr.right)</div><div class="code-line">    <span class="tok-kw">return</span> max_width</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Проверка на сбалансированность</h2>
+            <span class="task-id">Задача 52</span>
+        </div>
+        <div class="task-desc">Определите, сбалансировано ли дерево по высоте поддеревьев.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(1, TreeNode(2, TreeNode(4)))</td>
+            <td>False</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    <span class="tok-kw">def</span> check(node):</div><div class="code-line">        <span class="tok-kw">if</span> <span class="tok-kw">not</span> node: <span class="tok-kw">return</span> 0</div><div class="code-line">        l_h = check(node.left)</div><div class="code-line">        <span class="tok-kw">if</span> l_h == -1: <span class="tok-kw">return</span> -1</div><div class="code-line">        r_h = check(node.right)</div><div class="code-line">        <span class="tok-kw">if</span> r_h == -1: <span class="tok-kw">return</span> -1</div><div class="code-line">        <span class="tok-kw">if</span> abs(l_h - r_h) &gt; 1: <span class="tok-kw">return</span> -1</div><div class="code-line">        <span class="tok-kw">return</span> 1 + <span class="tok-bi">max</span>(l_h, r_h)</div><div class="code-line">    <span class="tok-kw">return</span> check(root) != -1</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Проверка на бинарное дерево поиска</h2>
+            <span class="task-id">Задача 53</span>
+        </div>
+        <div class="task-desc">Проверьте, является ли дерево корректным деревом поиска (BST).</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(2, TreeNode(1), TreeNode(3))</td>
+            <td>True</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    <span class="tok-kw">def</span> validate(node, low=<span class="tok-bi">float</span>(<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'-inf'</span>), high=<span class="tok-bi">float</span>(<span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'inf'</span>)):</div><div class="code-line">        <span class="tok-kw">if</span> <span class="tok-kw">not</span> node: <span class="tok-kw">return</span> <span class="tok-const">True</span></div><div class="code-line">        <span class="tok-kw">if</span> <span class="tok-kw">not</span> (low &lt; node.val &lt; high): <span class="tok-kw">return</span> <span class="tok-const">False</span></div><div class="code-line">        <span class="tok-kw">return</span> validate(node.left, low, node.val) <span class="tok-kw">and</span> validate(node.right, node.val, high)</div><div class="code-line">    <span class="tok-kw">return</span> validate(root)</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Поиск в BST</h2>
+            <span class="task-id">Задача 54</span>
+        </div>
+        <div class="task-desc">Найдите узел со значением target в дереве поиска.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(2, TreeNode(1)), target=1</td>
+            <td>True</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode, target: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">bool</span>:</div><div class="code-line">    curr = root</div><div class="code-line">    <span class="tok-kw">while</span> curr:</div><div class="code-line">        <span class="tok-kw">if</span> curr.val == target: <span class="tok-kw">return</span> <span class="tok-const">True</span></div><div class="code-line">        <span class="tok-kw">elif</span> curr.val &lt; target: curr = curr.right</div><div class="code-line">        <span class="tok-kw">else</span>: curr = curr.left</div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-const">False</span></div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Тупиковые узлы (листья)</h2>
+            <span class="task-id">Задача 55</span>
+        </div>
+        <div class="task-desc">Посчитайте общее количество листьев бинарного дерева.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>root = TreeNode(1, TreeNode(2), TreeNode(3))</td>
+            <td>2</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(root: TreeNode) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> root: <span class="tok-kw">return</span> 0</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> root.left <span class="tok-kw">and</span> <span class="tok-kw">not</span> root.right: <span class="tok-kw">return</span> 1</div><div class="code-line">    <span class="tok-kw">return</span> solution(root.left) + solution(root.right)</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Выбор интервалов</h2>
+            <span class="task-id">Задача 56</span>
+        </div>
+        <div class="task-desc">Найдите максимальное число непересекающихся отрезков (жадный алгоритм).</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>intervals = [(1,3), (2,4), (3,5)]</td>
+            <td>2</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(intervals: <span class="tok-bi">list</span>[<span class="tok-bi">tuple</span>[<span class="tok-bi">int</span>, <span class="tok-bi">int</span>]]) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> intervals: <span class="tok-kw">return</span> 0</div><div class="code-line">    intervals.sort(key=lambda x: x[1])</div><div class="code-line">    count = 1</div><div class="code-line">    end = intervals[0][1]</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(1, <span class="tok-bi">len</span>(intervals)):</div><div class="code-line">        <span class="tok-kw">if</span> intervals[i][0] &gt;= end:</div><div class="code-line">            count += 1</div><div class="code-line">            end = intervals[i][1]</div><div class="code-line">    <span class="tok-kw">return</span> count</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Алгоритм Хаффмана</h2>
+            <span class="task-id">Задача 57</span>
+        </div>
+        <div class="task-desc">Постройте оптимальные префиксные коды Хаффмана для символов.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 100</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>freqs = [5, 9, 12, 13]</td>
+            <td>Словарь кодов Хаффмана</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">import</span> <span class="tok-bi">heapq</span></div><div class="code-line"><span class="tok-kw">def</span> solution(freqs: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">dict</span>[<span class="tok-bi">int</span>, <span class="tok-bi">str</span>]:</div><div class="code-line">    heap = [[wt, [idx, <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">""</span>]] <span class="tok-kw">for</span> idx, wt <span class="tok-kw">in</span> <span class="tok-bi">enumerate</span>(freqs)]</div><div class="code-line">    <span class="tok-bi">heapq</span>.heapify(heap)</div><div class="code-line">    <span class="tok-kw">while</span> <span class="tok-bi">len</span>(heap) &gt; 1:</div><div class="code-line">        lo = <span class="tok-bi">heapq</span>.heappop(heap)</div><div class="code-line">        hi = <span class="tok-bi">heapq</span>.heappop(heap)</div><div class="code-line">        <span class="tok-kw">for</span> pair <span class="tok-kw">in</span> lo[1:]: pair[1] = <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'0'</span> + pair[1]</div><div class="code-line">        <span class="tok-kw">for</span> pair <span class="tok-kw">in</span> hi[1:]: pair[1] = <span <span class="tok-kw">class</span>="tok-<span class="tok-bi">str</span>">'1'</span> + pair[1]</div><div class="code-line">        <span class="tok-bi">heapq</span>.heappush(heap, [lo[0]+hi[0]] + lo[1:] + hi[1:])</div><div class="code-line">    res = {}</div><div class="code-line">    <span class="tok-kw">if</span> heap:</div><div class="code-line">        <span class="tok-kw">for</span> pair <span class="tok-kw">in</span> heap[0][1:]:</div><div class="code-line">            <span class="tok-kw">if</span> isinstance(pair, <span class="tok-bi">list</span>): res[pair[0]] = pair[1]</div><div class="code-line">    <span class="tok-kw">return</span> res</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Соединение кабелей</h2>
+            <span class="task-id">Задача 58</span>
+        </div>
+        <div class="task-desc">Найдите минимальную цену последовательного соединения кабелей по длинам.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>5</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>ropes = [8,4,6,12]</td>
+            <td>58</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">import</span> <span class="tok-bi">heapq</span></div><div class="code-line"><span class="tok-kw">def</span> solution(ropes: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-bi">heapq</span>.heapify(ropes)</div><div class="code-line">    total_cost = 0</div><div class="code-line">    <span class="tok-kw">while</span> <span class="tok-bi">len</span>(ropes) &gt; 1:</div><div class="code-line">        first = <span class="tok-bi">heapq</span>.heappop(ropes)</div><div class="code-line">        second = <span class="tok-bi">heapq</span>.heappop(ropes)</div><div class="code-line">        cost = first + second</div><div class="code-line">        total_cost += cost</div><div class="code-line">        <span class="tok-bi">heapq</span>.heappush(ropes, cost)</div><div class="code-line">    <span class="tok-kw">return</span> total_cost</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Числа Фибоначчи</h2>
+            <span class="task-id">Задача 59</span>
+        </div>
+        <div class="task-desc">Найдите n-ное число Фибоначчи за линейное время.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">0 &le; n &le; 1000</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n = 5</td>
+            <td>5</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">if</span> n == 0: <span class="tok-kw">return</span> 0</div><div class="code-line">    <span class="tok-kw">if</span> n == 1: <span class="tok-kw">return</span> 1</div><div class="code-line">    a, b = 0, 1</div><div class="code-line">    <span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-bi">range</span>(2, n + 1):</div><div class="code-line">        a, b = b, a + b</div><div class="code-line">    <span class="tok-kw">return</span> b</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Лестница</h2>
+            <span class="task-id">Задача 60</span>
+        </div>
+        <div class="task-desc">Найдите количество способов спуститься по n ступеням прыжками на 1, 2 или 3 ступени.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 1000</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>n = 3</td>
+            <td>4</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(n: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">if</span> n == 1: <span class="tok-kw">return</span> 1</div><div class="code-line">    <span class="tok-kw">if</span> n == 2: <span class="tok-kw">return</span> 2</div><div class="code-line">    <span class="tok-kw">if</span> n == 3: <span class="tok-kw">return</span> 4</div><div class="code-line">    dp = [0] * (n + 1)</div><div class="code-line">    dp[1], dp[2], dp[3] = 1, 2, 4</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(4, n + 1):</div><div class="code-line">        dp[i] = dp[i-1] + dp[i-2] + dp[i-3]</div><div class="code-line">    <span class="tok-kw">return</span> dp[n]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Рюкзак 0/1</h2>
+            <span class="task-id">Задача 61</span>
+        </div>
+        <div class="task-desc">Реализуйте классический алгоритм динамического программирования для задачи о рюкзаке.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; capacity &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>weights=[2,3,4], values=[3,4,5], cap=8</td>
+            <td>10</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(weights: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>], values: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>], capacity: <span class="tok-bi">int</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    n = <span class="tok-bi">len</span>(weights)</div><div class="code-line">    dp = [0] * (capacity + 1)</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n):</div><div class="code-line">        <span class="tok-kw">for</span> w <span class="tok-kw">in</span> <span class="tok-bi">range</span>(capacity, weights[i] - 1, -1):</div><div class="code-line">            dp[w] = <span class="tok-bi">max</span>(dp[w], dp[w - weights[i]] + values[i])</div><div class="code-line">    <span class="tok-kw">return</span> dp[capacity]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Наибольшая общая подпоследовательность (LCS)</h2>
+            <span class="task-id">Задача 62</span>
+        </div>
+        <div class="task-desc">Найдите длину наибольшей общей подпоследовательности двух строк.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; |s1|, |s2| &le; 1000</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>s1 = "abcde", s2 = "ace"</td>
+            <td>3</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(s1: <span class="tok-bi">str</span>, s2: <span class="tok-bi">str</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    m, n = <span class="tok-bi">len</span>(s1), <span class="tok-bi">len</span>(s2)</div><div class="code-line">    dp = [[0] * (n + 1) <span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-bi">range</span>(m + 1)]</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(1, m + 1):</div><div class="code-line">        <span class="tok-kw">for</span> j <span class="tok-kw">in</span> <span class="tok-bi">range</span>(1, n + 1):</div><div class="code-line">            <span class="tok-kw">if</span> s1[i-1] == s2[j-1]:</div><div class="code-line">                dp[i][j] = dp[i-1][j-1] + 1</div><div class="code-line">            <span class="tok-kw">else</span>:</div><div class="code-line">                dp[i][j] = <span class="tok-bi">max</span>(dp[i-1][j], dp[i][j-1])</div><div class="code-line">    <span class="tok-kw">return</span> dp[m][n]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Расстояние Левенштейна</h2>
+            <span class="task-id">Задача 63</span>
+        </div>
+        <div class="task-desc">Вычислите минимальное редакционное расстояние между строками.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; |s1|, |s2| &le; 1000</div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>s1 = "kitten", s2 = "sitting"</td>
+            <td>3</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(s1: <span class="tok-bi">str</span>, s2: <span class="tok-bi">str</span>) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    m, n = <span class="tok-bi">len</span>(s1), <span class="tok-bi">len</span>(s2)</div><div class="code-line">    dp = [[0] * (n + 1) <span class="tok-kw">for</span> _ <span class="tok-kw">in</span> <span class="tok-bi">range</span>(m + 1)]</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(m + 1): dp[i][0] = i</div><div class="code-line">    <span class="tok-kw">for</span> j <span class="tok-kw">in</span> <span class="tok-bi">range</span>(n + 1): dp[0][j] = j</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(1, m + 1):</div><div class="code-line">        <span class="tok-kw">for</span> j <span class="tok-kw">in</span> <span class="tok-bi">range</span>(1, n + 1):</div><div class="code-line">            <span class="tok-kw">if</span> s1[i-1] == s2[j-1]: dp[i][j] = dp[i-1][j-1]</div><div class="code-line">            <span class="tok-kw">else</span>: dp[i][j] = 1 + <span class="tok-bi">min</span>(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])</div><div class="code-line">    <span class="tok-kw">return</span> dp[m][n]</div></code></pre>
+        </div>
+    </div>
+    
+    <div class="task-card">
+        <div class="task-header">
+            <h2 class="task-title">Наибольшая возрастающая подпоследовательность (LIS)</h2>
+            <span class="task-id">Задача 64</span>
+        </div>
+        <div class="task-desc">Найдите длину наибольшей возрастающей подпоследовательности числового массива.</div>
+        
+        <div class="meta-title">Ограничения</div>
+        <div class="constraints-box">1 &le; n &le; 10<sup>4</sup></div>
+        
+        <div class="meta-title">Таблица вывода (Примеры)</div>
+        <table class="io-table">
+            <thead>
+                <tr>
+                    <th>Входные данные (Input)</th>
+                    <th>Ожидаемый результат (Output)</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>nums = [10, 9, 2, 5, 3, 7]</td>
+            <td>4</td>
+        </tr>
+            </tbody>
+        </table>
+        
+        <div class="meta-title">Решение задачи</div>
+        <div class="editor-container">
+            <pre><code><div class="code-line"><span class="tok-kw">def</span> solution(nums: <span class="tok-bi">list</span>[<span class="tok-bi">int</span>]) -&gt; <span class="tok-bi">int</span>:</div><div class="code-line">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> nums: <span class="tok-kw">return</span> 0</div><div class="code-line">    dp = [1] * <span class="tok-bi">len</span>(nums)</div><div class="code-line">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(1, <span class="tok-bi">len</span>(nums)):</div><div class="code-line">        <span class="tok-kw">for</span> j <span class="tok-kw">in</span> <span class="tok-bi">range</span>(i):</div><div class="code-line">            <span class="tok-kw">if</span> nums[i] &gt; nums[j]: dp[i] = <span class="tok-bi">max</span>(dp[i], dp[j] + 1)</div><div class="code-line">    <span class="tok-kw">return</span> <span class="tok-bi">max</span>(dp)</div></code></pre>
+        </div>
+    </div>
+    
+</div>
+
+<footer>
+    Интегрированный справочник платформы Zer. 2026.
+</footer>
+
+</body>
+</html>
